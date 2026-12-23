@@ -1,0 +1,8 @@
+idf_component_register(SRCS "engine.c" "port.c" "rgb_port.c" INCLUDE_DIRS "." PRIV_REQUIRES lvgl duktape esp_timer esp_lcd)
+file(GLOB SITE CONFIGURE_DEPENDS "${PROJECT_DIR}/site/*")
+set(HEADER "${CMAKE_CURRENT_BINARY_DIR}/assets.h")
+idf_build_get_property(python PYTHON)
+add_custom_command(OUTPUT "${HEADER}" COMMAND "${python}" "${PROJECT_DIR}/pack.py" "${HEADER}" DEPENDS ${SITE} "${PROJECT_DIR}/pack.py" VERBATIM)
+add_custom_target(pack_site DEPENDS "${HEADER}")
+add_dependencies(${COMPONENT_LIB} pack_site)
+target_include_directories(${COMPONENT_LIB} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")

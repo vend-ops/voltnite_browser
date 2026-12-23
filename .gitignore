@@ -1,0 +1,11 @@
+/firmware/build/
+/firmware/out-*/
+/firmware/sdkconfig
+/firmware/sdkconfig.*
+!/firmware/sdkconfig.defaults
+/firmware/components/lvgl/*
+/firmware/components/duktape/*
+!/firmware/components/*/CMakeLists.txt
+__pycache__/
+.DS_Store
+/tests/cache_test

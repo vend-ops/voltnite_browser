@@ -1,0 +1,4 @@
+.home { background-color: #101725; color: #faf6ed; padding: 24px; height: 800px; gap: 22px; display: flex; flex-direction: column; align-items: center; }
+.accent { color: #65e5d3; }
+button { background-color: #f7ad63; color: #101725; border-radius: 12px; width: 360px; height: 56px; }
+.back { background-color: #28354d; color: #ffffff; }

@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voltnite Browser | Screen preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b151c;color:#ebf6fa;font:16px/1.5 system-ui;display:flex;justify-content:center;align-items:center;gap:4vw;min-height:100svh;padding:2vh 2vw}aside{max-width:320px}strong{letter-spacing:.16em;color:#43dfdc}h1{font-size:2rem;line-height:1.12;margin:.4em 0}p{color:#b7c6d1}button,select{background:#1f333f;color:white;border:1px solid #42616d;border-radius:10px;padding:.6em .85em;font:inherit;cursor:pointer}select{width:100%;margin-bottom:.6em}main{position:relative;width:min(59svh,56vw);aspect-ratio:2/3;overflow:hidden;border-radius:16px}img{display:block;width:100%}main button{position:absolute;background:transparent;border:0;padding:0}main button:hover,main button:focus-visible,main.show button{background:#14ffe626;outline:2px solid #28eddb;outline-offset:-2px}label{display:block;margin-top:1em}input{accent-color:turquoise}small{display:block;margin-top:1.4em;color:#9db6c1}@media(max-width:710px){body{flex-direction:column;gap:8px}main{width:min(96vw,46svh);order:-1}h1,p{display:none}aside{max-width:100%;text-align:center}strong,small{font-size:12px;margin:4px}label{display:inline-block;margin:.4em}}
+</style>
+<aside><strong>VOLTNITE / UI CONCEPT</strong><h1 id="title"></h1><p>Click the device to explore the proposed interface or select a screen below.</p><select id="picker" aria-label="Screen"></select><button id="prev">← Previous</button> <button id="next">Next →</button><label><input id="hints" type="checkbox"> Show clickable areas</label><small>Offline mockups only. No live browsing, media playback, device pairing or calls.</small></aside>
+<main id="device"><img id="view" alt=""></main>
+<script>
+const files=["00-Wireframe.png","01-Home.png","02-Tabs.png","03-YouTube.png","04-Instagram.png","05-Marvel.png","06-Movie.png","07-Settings.png","08-Wi-Fi.png","09-Bluetooth.png","10-Contacts.png","11-Dialer.png","12-Active-call.png","13-Library.png"];
+const names=['Wireframe','Home','Open tabs','YouTube','Instagram','Marvel Comics','Movie player','Settings','Wi-Fi','Bluetooth','Contacts','Keypad','Active call','Library'];
+const el=id=>document.getElementById(id),box=el('device'),sel=el('picker');
+names.forEach((s,i)=>sel.add(new Option(s,i)));
+let current=1;
+function go(n){location.hash='#screen-'+n}
+function rect(n,x,y,w,h){
+const b=document.createElement('button');b.title=names[n];b.setAttribute('aria-label',names[n]);
+Object.assign(b.style,{left:x/10.24+'%',top:y/15.36+'%',width:w/10.24+'%',height:h/15.36+'%'});
+b.onclick=()=>go(n);box.appendChild(b)}
+function draw(){
+let n=Number(location.hash.slice(8));if(!location.hash||!names[n])n=1;current=n;
+box.querySelectorAll('button').forEach(b=>b.remove());
+sel.value=n;el('title').textContent=names[n];el('view').src=files[n];el('view').alt=names[n]+' concept';
+if(!n){rect(1,60,146,675,1300);return}
+let dock=[0,1180,1245,1250,1200,1220,1208,1148,1180,1180,1148,1172,1148,1148][n];
+[1,2,10,7].forEach((j,i)=>rect(j,196+158*i,dock,156,90));
+if(n===1){[3,4,5,6].forEach((j,i)=>rect(j,205+152*i,730,147,155));rect(13,210,932,594,205);rect(13,488,225,236,75);rect(2,733,226,80,75)}
+if(n===2){[3,4,5,6].forEach((j,i)=>rect(j,205+i%2*315,335+Math.floor(i/2)*383,302,362));rect(1,320,1108,385,92)}
+if(n>=3&&n<=6){rect(1,208,228,262,72);rect(2,642,226,72,72);rect(1,736,224,76,74);rect(1,207,308,70,71);rect(13,740,310,68,69)}
+if(n===7){rect(8,220,379,588,78);rect(9,220,458,588,80);rect(9,220,539,588,78);rect(13,220,921,588,82)}
+if(n===8||n===9||n===7||n===13)rect(n===8||n===9?7:1,203,220,78,84);
+if(n===9)rect(10,219,541,590,168);
+if(n===10||n===11){rect(10,412,n===10?335:274,198,68);rect(11,612,n===10?335:274,191,68);rect(9,664,222,143,78)}
+if(n===10)rect(12,220,518,580,112);
+if(n===11)rect(12,229,1075,563,84);
+if(n===12)rect(10,315,986,397,100);
+if(n===13)[3,4,5,6].forEach((j,i)=>rect(j,219,499+i*100,578,97));
+}
+sel.onchange=()=>go(sel.selectedIndex);
+el('prev').onclick=()=>go((current+13)%14);el('next').onclick=()=>go((current+1)%14);
+el('hints').onchange=e=>box.classList.toggle('show',e.target.checked);
+window.onhashchange=draw;draw();
+</script></html>
